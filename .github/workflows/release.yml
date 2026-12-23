@@ -22,6 +22,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          ref: ${{ inputs.tag_name || github.ref_name }}
 
       - name: Set up JDK 17
         uses: actions/setup-java@v6
@@ -55,7 +56,7 @@ jobs:
 
       - name: Generate Release Notes
         run: |
-          CURRENT_TAG="${{ github.ref_name || inputs.tag_name }}"
+          CURRENT_TAG="${{ inputs.tag_name || github.ref_name }}"
           PREV_TAG=$(git tag --sort=-v:refname | grep -Fxv "$CURRENT_TAG" | head -n 1 || true)
           {
             echo "## What's New in Crunch ${CURRENT_TAG}"
@@ -82,8 +83,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ github.ref_name || inputs.tag_name }}
-          name: Crunch ${{ github.ref_name || inputs.tag_name }}
+          tag_name: ${{ inputs.tag_name || github.ref_name }}
+          name: Crunch ${{ inputs.tag_name || github.ref_name }}
           draft: false
           prerelease: false
           body_path: release_notes.md
