@@ -54,8 +54,8 @@ class DownloadWorker(
     private val engine = YtDlpEngine(appContext)
     private val prefs = UserPreferences(appContext)
 
-    private fun getAppIcon(): Bitmap? {
-        return try {
+    private val appIcon: Bitmap? by lazy {
+        try {
             BitmapFactory.decodeResource(applicationContext.resources, R.drawable.ic_crunch_notification)
         } catch (e: Exception) {
             null
@@ -76,7 +76,7 @@ class DownloadWorker(
         )
         val notification = NotificationCompat.Builder(applicationContext, CHANNEL_DOWNLOADING_ID)
             .setSmallIcon(R.drawable.ic_stat_crunch)
-            .setLargeIcon(getAppIcon())
+            .setLargeIcon(appIcon)
             .setContentTitle(title)
             .setContentText("Crunch download in progress…")
             .setOngoing(true)
@@ -364,7 +364,7 @@ class DownloadWorker(
 
         return NotificationCompat.Builder(applicationContext, CHANNEL_DOWNLOADING_ID)
             .setSmallIcon(R.drawable.ic_stat_crunch)
-            .setLargeIcon(getAppIcon())
+            .setLargeIcon(appIcon)
             .setContentTitle(item.title.take(60))
             .setContentText(progressText)
             .setProgress(100, pct, progress <= 0f)
@@ -396,7 +396,7 @@ class DownloadWorker(
 
         val builder = NotificationCompat.Builder(applicationContext, CHANNEL_COMPLETED_ID)
             .setSmallIcon(R.drawable.ic_stat_crunch)
-            .setLargeIcon(getAppIcon())
+            .setLargeIcon(appIcon)
             .setContentTitle("Download Complete: ${item.title.take(50)}")
             .setContentText(subtitle)
             .setStyle(NotificationCompat.BigTextStyle().bigText("${item.title}\n$subtitle"))
@@ -430,7 +430,7 @@ class DownloadWorker(
 
         val builder = NotificationCompat.Builder(applicationContext, CHANNEL_COMPLETED_ID)
             .setSmallIcon(R.drawable.ic_stat_crunch)
-            .setLargeIcon(getAppIcon())
+            .setLargeIcon(appIcon)
             .setContentTitle("Download Failed: ${item.title.take(50)}")
             .setContentText(errorMsg)
             .setStyle(NotificationCompat.BigTextStyle().bigText("${item.title}\n$errorMsg"))

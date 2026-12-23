@@ -266,9 +266,8 @@ class AppUpdateManager(private val context: Context) {
         }
 
         val notification = NotificationCompat.Builder(context, CHANNEL_APP_UPDATES_ID)
-            .setSmallIcon(R.drawable.ic_crunch_notification_small)
+            .setSmallIcon(R.drawable.ic_stat_crunch)
             .setLargeIcon(appIcon)
-            .setColor(0xFF12161C.toInt())
             .setContentTitle("Crunch Update Available (${updateInfo.versionTag})")
             .setContentText("A new release is ready on GitHub • ${updateInfo.formattedSize}")
             .setStyle(

@@ -9,12 +9,6 @@ interface DownloadDao {
     @Query("SELECT * FROM downloads ORDER BY createdAt DESC")
     fun observeAll(): Flow<List<DownloadItem>>
 
-    @Query("SELECT * FROM downloads WHERE status IN ('QUEUED','FETCHING','DOWNLOADING','PROCESSING') ORDER BY createdAt ASC")
-    fun observeActive(): Flow<List<DownloadItem>>
-
-    @Query("SELECT * FROM downloads WHERE status IN ('COMPLETED','FAILED','CANCELLED') ORDER BY completedAt DESC")
-    fun observeCompleted(): Flow<List<DownloadItem>>
-
     @Query("SELECT * FROM downloads WHERE id = :id")
     suspend fun getById(id: String): DownloadItem?
 

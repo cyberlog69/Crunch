@@ -48,6 +48,7 @@ class DownloadsViewModel(application: Application) : AndroidViewModel(applicatio
                         .sortedByDescending { it.completedAt },
                 )
             }
+            .flowOn(Dispatchers.Default)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DownloadsUiState())
 
     fun cancelDownload(item: DownloadItem) {
